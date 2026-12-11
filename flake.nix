@@ -65,6 +65,7 @@
               docker
               docker-compose
               docker-buildx
+              cacert
             ];
             shellHook = ''
               export DOCKER_HOST="unix://$XDG_RUNTIME_DIR/docker.sock"
@@ -76,6 +77,7 @@
             env = {
               COMPOSE_PROGRESS = "quiet";
               COMPOSE_BAKE = "false";
+              SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
               NODE_OPTIONS ="--require ${devPortOverride}";
               npm_config_manage_package_manager_versions = "false";
               PNPM_CONFIG_NPMRC_AUTH_FILE = "${npmrcAuthFile}";

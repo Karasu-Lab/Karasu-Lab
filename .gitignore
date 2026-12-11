@@ -34,6 +34,7 @@ yarn-error.log*
 !.env.example
 !**/.env.example
 !**/.env.development
+!.envrc
 
 # wrangler local secrets (Workers apps' equivalent of .env.local)
 .dev.vars*
